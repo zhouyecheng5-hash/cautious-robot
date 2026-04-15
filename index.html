@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yiwu Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* 欢迎页面样式 */
+        #welcome-page {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                         url('https://picsum.photos/id/1067/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #welcome-page h1 {
+            font-size: 5rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        #welcome-page h2 {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        #welcome-page p {
+            max-width: 800px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.85;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            background-color: #E6A500;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #cc9100;
+        }
+
+        .email {
+            margin-top: 30px;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* 主页面样式 */
+        #main-page {
+            display: none;
+            background-color: #FFF8E1;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            gap: 20px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav .btn {
+            padding: 10px 20px;
+            margin: 0;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .banner {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .banner-img {
+            width: 60%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .banner-text {
+            width: 40%;
+        }
+
+        .banner-text h2 {
+            font-size: 32px;
+            color: #E6A500;
+            margin-bottom: 15px;
+        }
+
+        .banner-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            padding: 15px;
+            color: #E6A500;
+        }
+
+        .card p {
+            padding: 0 15px 15px;
+            color: #555;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: #FFF1CC;
+            color: #E6A500;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: #E6A500;
+            color: white;
+        }
+
+        .tab-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .footer {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer h2 {
+            color: #E6A500;
+            margin-bottom: 10px;
+        }
+
+        .footer .contact {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #E6A500;
+        }
+
+        /* History 页面样式 */
+        #history-page {
+            display: none;
+            background: #FFF8E1;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .history-banner {
+            height: 300px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/id/1036/1200/300');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .history-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .history-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .history-section h2 {
+            color: #E6A500;
+            margin-bottom: 12px;
+        }
+
+        .history-section p {
+            line-height: 1.7;
+            color: #333;
+        }
+
+        /* Cuisine 页面样式 */
+        #cuisine-page {
+            display: none;
+            background: #FFF8E1;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .cuisine-banner {
+            height: 300px;
+            background: linear-gradient(rgba(230, 165, 0, 0.3), rgba(230, 165, 0, 0.3)), url('https://picsum.photos/id/292/1200/300');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .cuisine-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cuisine-banner p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .cuisine-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .food-card-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .food-card-text {
+            padding: 25px;
+        }
+
+        .food-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #E6A500;
+            color: white;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .food-card-text h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .food-card-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Attractions 页面样式（1:1匹配你给的沈阳景点页） */
+        #attractions-page {
+            display: none;
+            background: #FFF8E1;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .attractions-banner {
+            height: 300px;
+            background: linear-gradient(rgba(230, 165, 0, 0.3), rgba(230, 165, 0, 0.3)), url('https://picsum.photos/id/1036/1200/300');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .attractions-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .attractions-banner p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .attractions-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .attraction-card-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .attraction-card-text {
+            padding: 25px;
+        }
+
+        .attraction-number {
+            font-size: 4rem;
+            color: #E6A500;
+            opacity: 0.3;
+            margin-bottom: 10px;
+        }
+
+        .attraction-card-text h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .attraction-card-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .attraction-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: #E6A500;
+            color: white;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            background: #E6A500;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .back-to-top:hover {
+            background: #cc9100;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 欢迎页 -->
+    <div id="welcome-page">
+        <h1>YIWU</h1>
+        <h2>A GLOBAL TRADING HUB</h2>
+        <p>Discover the world's largest wholesale market, where global commerce converges with Chinese culture, where small commodities connect the world, and where every corner showcases the vitality of international trade in this dynamic city.</p>
+        <button class="btn" onclick="showMain()">Welcome</button>
+        <div class="email">I25034038@student.newinti.edu.my</div>
+    </div>
+
+    <!-- 主页 -->
+    <div id="main-page">
+        <div class="header">
+            <button class="btn" onclick="showWelcome()">Yiwu</button>
+            <div class="nav">
+                <button class="btn" onclick="showMain()">Home</button>
+                <button class="btn" onclick="showHistory()">History</button>
+                <button class="btn" onclick="showCuisine()">Cuisine</button>
+                <button class="btn" onclick="showAttractions()">Attractions</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="banner">
+                <img src="https://picsum.photos/id/1067/1200/350" alt="Yiwu Market" class="banner-img">
+                <div class="banner-text">
+                    <h2>Welcome to Yiwu</h2>
+                    <p>Yiwu is known as the world capital of small commodities. It connects global trade, gathers merchants from all over the world, and combines rich tradition with energetic modern development. It is a city full of business vitality and cultural charm.</p>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <img src="https://picsum.photos/id/1048/800/400" alt="Market">
+                    <h3>Yiwu International Trade Market</h3>
+                    <p>The world's largest small commodities market, attracting millions of buyers every year.</p>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/1036/800/400" alt="Ancient Town">
+                    <h3>Fotang Ancient Town</h3>
+                    <p>A thousand-year-old town with ancient streets, bridges and traditional architecture.</p>
+                </div>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab('culture')">Culture</button>
+                <button class="tab-btn" onclick="openTab('nature')">Nature</button>
+                <button class="tab-btn" onclick="openTab('modern')">Modern Life</button>
+                <button class="tab-btn" onclick="openTab('travel')">Travel Tips</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="culture" class="tab-panel active">
+                    <h3>Culture</h3>
+                    <p>Yiwu has a long history of commerce and folk culture. It is famous for business traditions, sugar culture, martial arts and local festivals.</p>
+                </div>
+                <div id="nature" class="tab-panel">
+                    <h3>Nature</h3>
+                    <p>Yiwu has green mountains, clean rivers and peaceful countryside, great for relaxing trips.</p>
+                </div>
+                <div id="modern" class="tab-panel">
+                    <h3>Modern Life</h3>
+                    <p>Yiwu is a modern international business city with developed logistics, e-commerce and convenient transportation.</p>
+                </div>
+                <div id="travel" class="tab-panel">
+                    <h3>Travel Tips</h3>
+                    <p>Best time to visit is spring and autumn. Don’t miss the Trade Market, Fotang Ancient Town and local snacks.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Yiwu</h2>
+            <p>A world-renowned trading hub combining tradition and modernity.</p>
+            <div class="contact">I25034038@student.newinti.edu.my</div>
+        </div>
+    </div>
+
+    <!-- History 页 -->
+    <div id="history-page">
+        <div class="header">
+            <button class="btn" onclick="showWelcome()">Yiwu</button>
+            <div class="nav">
+                <button class="btn" onclick="showMain()">Home</button>
+                <button class="btn" onclick="showHistory()">History</button>
+                <button class="btn" onclick="showCuisine()">Cuisine</button>
+                <button class="btn" onclick="showAttractions()">Attractions</button>
+            </div>
+        </div>
+
+        <div class="history-banner">History of Yiwu</div>
+
+        <div class="history-container">
+            <div class="history-section">
+                <h2>Ancient Origins</h2>
+                <p>Yiwu has a history of more than 2,200 years. Since ancient times, it has been known for its developed handicrafts and early trading activities, laying a deep commercial foundation.</p>
+            </div>
+            <div class="history-section">
+                <h2>Ming and Qing Dynasties</h2>
+                <p>During the Ming and Qing dynasties, Yiwu people began to do business everywhere. The famous "sugar for old goods" trade model gradually formed and spread throughout the country.</p>
+            </div>
+            <div class="history-section">
+                <h2>Modern Development</h2>
+                <p>Since the reform and opening up, Yiwu started from a small street market and developed rapidly into the world's largest small commodity distribution center, known worldwide.</p>
+            </div>
+            <div class="history-section">
+                <h2>Today's Yiwu</h2>
+                <p>Yiwu is now an international trade city, connecting the world through commodities, e-commerce and logistics. It is a model of China's market economy and global trade.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Yiwu</h2>
+            <p>A world-renowned trading hub combining tradition and modernity.</p>
+            <div class="contact">I25034038@student.newinti.edu.my</div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+    </div>
+
+    <!-- Cuisine 页 -->
+    <div id="cuisine-page">
+        <div class="header">
+            <button class="btn" onclick="showWelcome()">Yiwu</button>
+            <div class="nav">
+                <button class="btn" onclick="showMain()">Home</button>
+                <button class="btn" onclick="showHistory()">History</button>
+                <button class="btn" onclick="showCuisine()">Cuisine</button>
+                <button class="btn" onclick="showAttractions()">Attractions</button>
+            </div>
+        </div>
+
+        <div class="cuisine-banner">
+            <h1>Yiwu Cuisine</h1>
+            <p>Traditional Zhejiang Food Culture & Local Snacks</p>
+        </div>
+
+        <div class="cuisine-container">
+            <div class="food-card">
+                <img src="https://picsum.photos/id/431/1200/350" alt="Yiwu Brown Sugar" class="food-card-img">
+                <div class="food-card-text">
+                    <span class="food-tag">Local Specialty</span>
+                    <h2>Yiwu Brown Sugar</h2>
+                    <p>Yiwu's iconic traditional sweet, made from sugarcane with ancient craftsmanship. It's the soul of Yiwu's food culture, used in countless local snacks and desserts.</p>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://picsum.photos/id/292/1200/350" alt="Fotang Tofu Skin Noodles" class="food-card-img">
+                <div class="food-card-text">
+                    <span class="food-tag">Fotang Classic</span>
+                    <h2>Fotang Tofu Skin Noodles</h2>
+                    <p>A signature noodle dish from Fotang Ancient Town, featuring hand-made tofu skin, fresh broth and local ingredients, loved by locals for generations.</p>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://picsum.photos/id/1080/1200/350" alt="Donghe Meat Pancake" class="food-card-img">
+                <div class="food-card-text">
+                    <span class="food-tag">Breakfast Favorite</span>
+                    <h2>Donghe Meat Pancake</h2>
+                    <p>Thin, crispy pancakes filled with minced pork, a must-try breakfast in Yiwu. Crispy outside, juicy inside, it's a street food classic.</p>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://picsum.photos/id/429/1200/350" alt="Yiwu Candied Jujube" class="food-card-img">
+                <div class="food-card-text">
+                    <span class="food-tag">Traditional Sweet</span>
+                    <h2>Yiwu Candied Jujube</h2>
+                    <p>A time-honored Yiwu specialty, made by hand with local jujubes and brown sugar. It's a popular gift and a sweet symbol of Yiwu's food heritage.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Yiwu</h2>
+            <p>A world-renowned trading hub combining tradition and modernity, famous for its unique local cuisine.</p>
+            <div class="contact">I25034038@student.newinti.edu.my</div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+    </div>
+
+    <!-- Attractions 页（义乌景点，1:1匹配你给的沈阳页样式） -->
+    <div id="attractions-page">
+        <div class="header">
+            <button class="btn" onclick="showWelcome()">Yiwu</button>
+            <div class="nav">
+                <button class="btn" onclick="showMain()">Home</button>
+                <button class="btn" onclick="showHistory()">History</button>
+                <button class="btn" onclick="showCuisine()">Cuisine</button>
+                <button class="btn" onclick="showAttractions()">Attractions</button>
+            </div>
+        </div>
+
+        <div class="attractions-banner">
+            <h1>Top Attractions</h1>
+            <p>Must-Visit Places in Yiwu</p>
+        </div>
+
+        <div class="attractions-container">
+            <!-- 01 义乌国际商贸城 -->
+            <div class="attraction-card">
+                <img src="https://picsum.photos/id/1048/1200/350" alt="Yiwu International Trade Market" class="attraction-card-img">
+                <div class="attraction-card-text">
+                    <div class="attraction-number">01</div>
+                    <h2>Yiwu International Trade Market</h2>
+                    <p>The world's largest small commodity market, a global trading hub with over 70,000 shops.</p>
+                    <div class="attraction-tags">
+                        <span class="tag">Market</span>
+                        <span class="tag">Shopping</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 02 佛堂古镇 -->
+            <div class="attraction-card">
+                <img src="https://picsum.photos/id/1036/1200/350" alt="Fotang Ancient Town" class="attraction-card-img">
+                <div class="attraction-card-text">
+                    <div class="attraction-number">02</div>
+                    <h2>Fotang Ancient Town</h2>
+                    <p>A thousand-year-old water town with traditional architecture, ancient streets and local culture.</p>
+                    <div class="attraction-tags">
+                        <span class="tag">Ancient Town</span>
+                        <span class="tag">Culture</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 03 义乌博物馆 -->
+            <div class="attraction-card">
+                <img src="https://picsum.photos/id/1073/1200/350" alt="Yiwu Museum" class="attraction-card-img">
+                <div class="attraction-card-text">
+                    <div class="attraction-number">03</div>
+                    <h2>Yiwu Museum</h2>
+                    <p>A comprehensive museum showcasing Yiwu's history, commerce and cultural heritage.</p>
+                    <div class="attraction-tags">
+                        <span class="tag">Museum</span>
+                        <span class="tag">History</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 04 大寒尖 -->
+            <div class="attraction-card">
+                <img src="https://picsum.photos/id/1061/1200/350" alt="Dahanjian Mountain" class="attraction-card-img">
+                <div class="attraction-card-text">
+                    <div class="attraction-number">04</div>
+                    <h2>Dahanjian Mountain</h2>
+                    <p>The highest peak in Yiwu, perfect for hiking, picnicking and enjoying natural scenery.</p>
+                    <div class="attraction-tags">
+                        <span class="tag">Nature</span>
+                        <span class="tag">Hiking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Yiwu</h2>
+            <p>A world-renowned trading hub combining tradition and modernity, with rich cultural and natural attractions.</p>
+            <div class="contact">I25034038@student.newinti.edu.my</div>
+        </div>
+
+        <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+    </div>
+
+    <script>
+        // 页面切换函数
+        function showWelcome() {
+            document.getElementById('welcome-page').style.display = 'flex';
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+            document.getElementById('cuisine-page').style.display = 'none';
+            document.getElementById('attractions-page').style.display = 'none';
+        }
+
+        function showMain() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('history-page').style.display = 'none';
+            document.getElementById('cuisine-page').style.display = 'none';
+            document.getElementById('attractions-page').style.display = 'none';
+        }
+
+        function showHistory() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'block';
+            document.getElementById('cuisine-page').style.display = 'none';
+            document.getElementById('attractions-page').style.display = 'none';
+        }
+
+        function showCuisine() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+            document.getElementById('cuisine-page').style.display = 'block';
+            document.getElementById('attractions-page').style.display = 'none';
+        }
+
+        function showAttractions() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('history-page').style.display = 'none';
+            document.getElementById('cuisine-page').style.display = 'none';
+            document.getElementById('attractions-page').style.display = 'block';
+        }
+
+        // 标签页切换
+        function openTab(tabName) {
+            let panels = document.querySelectorAll('.tab-panel');
+            let buttons = document.querySelectorAll('.tab-btn');
+            panels.forEach(p => p.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // 页面加载自动回到顶部
+        window.onload = function() {
+            window.scrollTo(0, 0);
+        };
+    </script>
+</body>
+</html>
